@@ -1,0 +1,19 @@
+{
+  "name": "homework-4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "agoryainov",
+  "private": true,
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
