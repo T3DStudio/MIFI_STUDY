@@ -78,5 +78,3 @@ for (const order of all_orders)
 {
     printOrder(order)
 }
-
-const T: DeliveryMethod = "post"
