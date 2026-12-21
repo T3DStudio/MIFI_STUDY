@@ -50,7 +50,7 @@ c) Установите зависимости: `pip install -r requirements.txt`
 
 d) Откройте PJ.ipynb в jupyter notebook и выполните "Restart the kernel and run all cells".
 
-![image](https://t3dstudio.ru/tempo/G45ivn4DqD.png)
+![image](https://t3dstudio.ru/tempo/2.png)
 
 5. Дальнейшая разработка
 
