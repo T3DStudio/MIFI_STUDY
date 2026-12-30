@@ -3,9 +3,10 @@ import { Book } from '../types';
 
 interface BookFormProps {
   onAdd: (book: Omit<Book, 'id'>) => void;
+  onError: (message: string) => void;
 }
 
-export function BookForm({ onAdd }: BookFormProps) {
+export function BookForm({ onAdd, onError }: BookFormProps) {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [year, setYear] = useState('');
@@ -13,18 +14,31 @@ export function BookForm({ onAdd }: BookFormProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (title.trim()) {
-      onAdd({
-        title: title.trim(),
-        author: author.trim(),
-        year: year ? parseInt(year, 10) : 0,
-        description: description.trim(),
-      });
-      setTitle('');
-      setAuthor('');
-      setYear('');
-      setDescription('');
+
+    if (!title.trim()) {
+      onError('Название книги не может быть пустым');
+      return;
     }
+    if (!author.trim()) {
+      onError('Автор не может быть пустым');
+      return;
+    }
+    const yearNum = year ? parseInt(year, 10) : 0;
+    if (!year || yearNum < 1) {
+      onError('Год выпуска должен быть не меньше 1');
+      return;
+    }
+
+    onAdd({
+      title: title.trim(),
+      author: author.trim(),
+      year: yearNum,
+      description: description.trim(),
+    });
+    setTitle('');
+    setAuthor('');
+    setYear('');
+    setDescription('');
   };
 
   return (

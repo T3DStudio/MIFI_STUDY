@@ -21,6 +21,21 @@ export class ItemsService {
     return this.items;
   }
 
+  search(title?: string, author?: string, year?: string): Book[] {
+    return this.items.filter((book) => {
+      if (title && !book.title.toLowerCase().includes(title.toLowerCase())) {
+        return false;
+      }
+      if (author && !book.author.toLowerCase().includes(author.toLowerCase())) {
+        return false;
+      }
+      if (year && String(book.year) !== year) {
+        return false;
+      }
+      return true;
+    });
+  }
+
   create(book: Omit<Book, 'id'>): Book {
     const newBook: Book = {
       ...book,
